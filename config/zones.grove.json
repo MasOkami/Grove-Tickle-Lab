@@ -1,0 +1,958 @@
+{
+  "version": 1,
+  "character": "grove",
+  "fallback": "hips",
+  "meshZones": {
+    "grove_eye*": "head",
+    "grove_tongue": "head"
+  },
+  "exclude": {
+    "meshes": [
+      "grove_briefs"
+    ],
+    "bones": [
+      "c_penis_*",
+      "c_ball_*"
+    ],
+    "boxes": [
+      [
+        [
+          -0.14,
+          0.58,
+          0.02
+        ],
+        [
+          0.14,
+          1.05,
+          0.6
+        ]
+      ]
+    ]
+  },
+  "zones": [
+    {
+      "id": "hornL",
+      "label": {
+        "en": "Left horn",
+        "zh": "左角"
+      },
+      "group": "head",
+      "bones": [
+        "horn_*l"
+      ],
+      "sensitivity": 0.9,
+      "tickle": 0.7,
+      "reaction": {
+        "head": [
+          0.16,
+          -0.26,
+          0.24
+        ],
+        "shrug": 0.75,
+        "bend": 0.05,
+        "arms": {
+          "L": [
+            "head",
+            0.95
+          ],
+          "R": [
+            "head",
+            0.6
+          ]
+        },
+        "tail": 0.3
+      }
+    },
+    {
+      "id": "hornR",
+      "label": {
+        "en": "Right horn",
+        "zh": "右角"
+      },
+      "group": "head",
+      "bones": [
+        "horn_*r"
+      ],
+      "sensitivity": 0.9,
+      "tickle": 0.7,
+      "reaction": {
+        "head": [
+          0.16,
+          0.26,
+          -0.24
+        ],
+        "shrug": 0.75,
+        "bend": 0.05,
+        "arms": {
+          "L": [
+            "head",
+            0.6
+          ],
+          "R": [
+            "head",
+            0.95
+          ]
+        },
+        "tail": 0.3
+      }
+    },
+    {
+      "id": "head",
+      "label": {
+        "en": "Head",
+        "zh": "头部"
+      },
+      "group": "head",
+      "bones": [
+        "headx",
+        "c_lips*",
+        "c_eyebrow*",
+        "c_eyelid*",
+        "c_chin*",
+        "jawbonex",
+        "c_eye*",
+        "tongue*"
+      ],
+      "sensitivity": 0.8,
+      "tickle": 0.65,
+      "reaction": {
+        "head": [
+          0.2,
+          0,
+          0
+        ],
+        "shrug": 0.6,
+        "crouch": 0.1,
+        "arms": {
+          "L": [
+            "head",
+            0.95
+          ],
+          "R": [
+            "head",
+            0.95
+          ]
+        },
+        "tail": 0.25
+      }
+    },
+    {
+      "id": "neck",
+      "label": {
+        "en": "Neck",
+        "zh": "脖子"
+      },
+      "group": "head",
+      "bones": [
+        "neckx"
+      ],
+      "sensitivity": 1,
+      "tickle": 0.9,
+      "reaction": {
+        "head": [
+          0.14,
+          0,
+          0.3
+        ],
+        "shrug": 0.95,
+        "bend": 0.06,
+        "arms": {
+          "L": [
+            "neck",
+            0.95
+          ],
+          "R": [
+            "neck",
+            0.65
+          ]
+        },
+        "fingers": 0.4
+      }
+    },
+    {
+      "id": "armpitL",
+      "label": {
+        "en": "Left armpit",
+        "zh": "左腋下"
+      },
+      "group": "torso",
+      "bones": [
+        "shoulderl",
+        "arm_stretchl",
+        "arm_twistl",
+        "c_arm_twist_offsetl",
+        "spine_03x"
+      ],
+      "where": [
+        [
+          [
+            0.16,
+            1.2,
+            -0.15
+          ],
+          [
+            0.42,
+            1.45,
+            0.15
+          ]
+        ]
+      ],
+      "side": "L",
+      "sensitivity": 1,
+      "tickle": 1,
+      "reaction": {
+        "side": -0.26,
+        "turn": -0.24,
+        "shrug": 0.6,
+        "curl": 0.12,
+        "arms": {
+          "L": [
+            "clamp",
+            0.95
+          ],
+          "R": [
+            "armpit",
+            0.8
+          ]
+        },
+        "fingers": 0.5,
+        "tail": 0.3
+      }
+    },
+    {
+      "id": "armpitR",
+      "label": {
+        "en": "Right armpit",
+        "zh": "右腋下"
+      },
+      "group": "torso",
+      "bones": [
+        "shoulderr",
+        "arm_stretchr",
+        "arm_twistr",
+        "c_arm_twist_offsetr",
+        "spine_03x"
+      ],
+      "where": [
+        [
+          [
+            -0.42,
+            1.2,
+            -0.15
+          ],
+          [
+            -0.16,
+            1.45,
+            0.15
+          ]
+        ]
+      ],
+      "side": "R",
+      "sensitivity": 1,
+      "tickle": 1,
+      "reaction": {
+        "side": 0.26,
+        "turn": 0.24,
+        "shrug": 0.6,
+        "curl": 0.12,
+        "arms": {
+          "L": [
+            "armpit",
+            0.8
+          ],
+          "R": [
+            "clamp",
+            0.95
+          ]
+        },
+        "fingers": 0.5,
+        "tail": 0.3
+      }
+    },
+    {
+      "id": "armL",
+      "label": {
+        "en": "Left arm",
+        "zh": "左臂"
+      },
+      "group": "arms",
+      "bones": [
+        "arm_stretchl",
+        "arm_twistl",
+        "c_arm_twist_offsetl",
+        "forearm_stretchl",
+        "forearm_twistl"
+      ],
+      "sensitivity": 0.75,
+      "tickle": 0.7,
+      "reaction": {
+        "side": -0.14,
+        "turn": -0.1,
+        "shrug": 0.35,
+        "arms": {
+          "L": [
+            "tuck",
+            0.8
+          ],
+          "R": [
+            "balance",
+            0.25
+          ]
+        },
+        "fingers": 0.6
+      }
+    },
+    {
+      "id": "armR",
+      "label": {
+        "en": "Right arm",
+        "zh": "右臂"
+      },
+      "group": "arms",
+      "bones": [
+        "arm_stretchr",
+        "arm_twistr",
+        "c_arm_twist_offsetr",
+        "forearm_stretchr",
+        "forearm_twistr"
+      ],
+      "sensitivity": 0.75,
+      "tickle": 0.7,
+      "reaction": {
+        "side": 0.14,
+        "turn": 0.1,
+        "shrug": 0.35,
+        "arms": {
+          "L": [
+            "balance",
+            0.25
+          ],
+          "R": [
+            "tuck",
+            0.8
+          ]
+        },
+        "fingers": 0.6
+      }
+    },
+    {
+      "id": "handL",
+      "label": {
+        "en": "Left hand",
+        "zh": "左手"
+      },
+      "group": "arms",
+      "bones": [
+        "handl",
+        "c_index*l",
+        "c_middle*l",
+        "c_ring*l",
+        "c_pinky*l",
+        "c_thumb*l",
+        "index1l",
+        "middle1l",
+        "ring1l",
+        "pinky1l",
+        "thumb1l",
+        "c_index1_basel",
+        "c_middle1_basel",
+        "c_ring1_basel",
+        "c_pinky1_basel"
+      ],
+      "sensitivity": 0.85,
+      "tickle": 0.8,
+      "reaction": {
+        "side": -0.1,
+        "shrug": 0.5,
+        "arms": {
+          "L": [
+            "tuck",
+            0.95
+          ]
+        },
+        "handFist": {
+          "L": 1
+        },
+        "fingers": 0.3
+      }
+    },
+    {
+      "id": "handR",
+      "label": {
+        "en": "Right hand",
+        "zh": "右手"
+      },
+      "group": "arms",
+      "bones": [
+        "handr",
+        "c_index*r",
+        "c_middle*r",
+        "c_ring*r",
+        "c_pinky*r",
+        "c_thumb*r",
+        "index1r",
+        "middle1r",
+        "ring1r",
+        "pinky1r",
+        "thumb1r",
+        "c_index1_baser",
+        "c_middle1_baser",
+        "c_ring1_baser",
+        "c_pinky1_baser"
+      ],
+      "sensitivity": 0.85,
+      "tickle": 0.8,
+      "reaction": {
+        "side": 0.1,
+        "shrug": 0.5,
+        "arms": {
+          "R": [
+            "tuck",
+            0.95
+          ]
+        },
+        "handFist": {
+          "R": 1
+        },
+        "fingers": 0.3
+      }
+    },
+    {
+      "id": "thighL",
+      "label": {
+        "en": "Left thigh",
+        "zh": "左大腿"
+      },
+      "group": "legs",
+      "bones": [
+        "thigh_stretchl",
+        "thigh_twistl"
+      ],
+      "sensitivity": 0.85,
+      "tickle": 0.85,
+      "reaction": {
+        "side": -0.12,
+        "turn": -0.22,
+        "crouch": 0.08,
+        "legs": {
+          "L": {
+            "lift": 0.5,
+            "forward": 0.3,
+            "inward": 0.25,
+            "shake": 0.4
+          }
+        },
+        "arms": {
+          "R": [
+            "thigh",
+            0.85
+          ],
+          "L": [
+            "balance",
+            0.45
+          ]
+        },
+        "tail": 0.3
+      }
+    },
+    {
+      "id": "thighR",
+      "label": {
+        "en": "Right thigh",
+        "zh": "右大腿"
+      },
+      "group": "legs",
+      "bones": [
+        "thigh_stretchr",
+        "thigh_twistr"
+      ],
+      "sensitivity": 0.85,
+      "tickle": 0.85,
+      "reaction": {
+        "side": 0.12,
+        "turn": 0.22,
+        "crouch": 0.08,
+        "legs": {
+          "R": {
+            "lift": 0.5,
+            "forward": 0.3,
+            "inward": 0.25,
+            "shake": 0.4
+          }
+        },
+        "arms": {
+          "L": [
+            "thigh",
+            0.85
+          ],
+          "R": [
+            "balance",
+            0.45
+          ]
+        },
+        "tail": 0.3
+      }
+    },
+    {
+      "id": "calfL",
+      "label": {
+        "en": "Left calf",
+        "zh": "左小腿"
+      },
+      "group": "legs",
+      "bones": [
+        "leg_stretchl",
+        "leg_twistl"
+      ],
+      "sensitivity": 0.8,
+      "tickle": 0.8,
+      "reaction": {
+        "bend": 0.16,
+        "side": -0.08,
+        "legs": {
+          "L": {
+            "lift": 0.45,
+            "back": 0.6,
+            "shake": 0.6,
+            "toes": 0.5
+          }
+        },
+        "arms": {
+          "L": [
+            "balance",
+            0.55
+          ],
+          "R": [
+            "balance",
+            0.55
+          ]
+        },
+        "tail": 0.35
+      }
+    },
+    {
+      "id": "calfR",
+      "label": {
+        "en": "Right calf",
+        "zh": "右小腿"
+      },
+      "group": "legs",
+      "bones": [
+        "leg_stretchr",
+        "leg_twistr"
+      ],
+      "sensitivity": 0.8,
+      "tickle": 0.8,
+      "reaction": {
+        "bend": 0.16,
+        "side": 0.08,
+        "legs": {
+          "R": {
+            "lift": 0.45,
+            "back": 0.6,
+            "shake": 0.6,
+            "toes": 0.5
+          }
+        },
+        "arms": {
+          "L": [
+            "balance",
+            0.55
+          ],
+          "R": [
+            "balance",
+            0.55
+          ]
+        },
+        "tail": 0.35
+      }
+    },
+    {
+      "id": "footL",
+      "label": {
+        "en": "Left foot",
+        "zh": "左脚"
+      },
+      "group": "legs",
+      "bones": [
+        "footl",
+        "c_toes_*l"
+      ],
+      "sensitivity": 1,
+      "tickle": 1,
+      "reaction": {
+        "bend": -0.08,
+        "side": -0.1,
+        "legs": {
+          "L": {
+            "lift": 0.5,
+            "back": 0.4,
+            "outward": 0.2,
+            "shake": 0.75,
+            "toes": 1,
+            "footPitch": -0.45
+          }
+        },
+        "arms": {
+          "L": [
+            "balance",
+            0.65
+          ],
+          "R": [
+            "balance",
+            0.65
+          ]
+        },
+        "fingers": 0.5,
+        "tail": 0.4
+      }
+    },
+    {
+      "id": "footR",
+      "label": {
+        "en": "Right foot",
+        "zh": "右脚"
+      },
+      "group": "legs",
+      "bones": [
+        "footr",
+        "c_toes_*r"
+      ],
+      "sensitivity": 1,
+      "tickle": 1,
+      "reaction": {
+        "bend": -0.08,
+        "side": 0.1,
+        "legs": {
+          "R": {
+            "lift": 0.5,
+            "back": 0.4,
+            "outward": 0.2,
+            "shake": 0.75,
+            "toes": 1,
+            "footPitch": -0.45
+          }
+        },
+        "arms": {
+          "L": [
+            "balance",
+            0.65
+          ],
+          "R": [
+            "balance",
+            0.65
+          ]
+        },
+        "fingers": 0.5,
+        "tail": 0.4
+      }
+    },
+    {
+      "id": "tail",
+      "label": {
+        "en": "Tail",
+        "zh": "尾巴"
+      },
+      "group": "tail",
+      "bones": [
+        "c_tail_*"
+      ],
+      "sensitivity": 0.9,
+      "tickle": 0.85,
+      "reaction": {
+        "tail": 1,
+        "bend": 0.14,
+        "crouch": 0.1,
+        "arms": {
+          "L": [
+            "balance",
+            0.45
+          ],
+          "R": [
+            "balance",
+            0.45
+          ]
+        },
+        "fingers": 0.3
+      }
+    },
+    {
+      "id": "back",
+      "label": {
+        "en": "Back",
+        "zh": "后背"
+      },
+      "group": "torso",
+      "bones": [
+        "rootx",
+        "spine_*",
+        "shoulder*",
+        "ass_*"
+      ],
+      "where": [
+        [
+          [
+            -1,
+            1,
+            -1
+          ],
+          [
+            1,
+            1.56,
+            -0.06
+          ]
+        ]
+      ],
+      "sensitivity": 0.75,
+      "tickle": 0.7,
+      "reaction": {
+        "arch": 0.42,
+        "bend": -0.1,
+        "head": [
+          -0.2,
+          0,
+          0
+        ],
+        "shrug": 0.2,
+        "arms": {
+          "L": [
+            "behind",
+            0.9
+          ],
+          "R": [
+            "behind",
+            0.9
+          ]
+        },
+        "tail": 0.25
+      }
+    },
+    {
+      "id": "sideL",
+      "label": {
+        "en": "Left side",
+        "zh": "左腰"
+      },
+      "group": "torso",
+      "bones": [
+        "rootx",
+        "spine_*",
+        "shoulder*",
+        "ass_*"
+      ],
+      "where": [
+        [
+          [
+            0.13,
+            1.02,
+            -0.06
+          ],
+          [
+            1,
+            1.3,
+            1
+          ]
+        ]
+      ],
+      "side": "L",
+      "sensitivity": 0.95,
+      "tickle": 0.95,
+      "reaction": {
+        "side": -0.3,
+        "turn": -0.2,
+        "curl": 0.22,
+        "arms": {
+          "L": [
+            "side",
+            0.9
+          ],
+          "R": [
+            "belly",
+            0.45
+          ]
+        },
+        "tail": 0.3
+      }
+    },
+    {
+      "id": "sideR",
+      "label": {
+        "en": "Right side",
+        "zh": "右腰"
+      },
+      "group": "torso",
+      "bones": [
+        "rootx",
+        "spine_*",
+        "shoulder*",
+        "ass_*"
+      ],
+      "where": [
+        [
+          [
+            -1,
+            1.02,
+            -0.06
+          ],
+          [
+            -0.13,
+            1.3,
+            1
+          ]
+        ]
+      ],
+      "side": "R",
+      "sensitivity": 0.95,
+      "tickle": 0.95,
+      "reaction": {
+        "side": 0.3,
+        "turn": 0.2,
+        "curl": 0.22,
+        "arms": {
+          "L": [
+            "belly",
+            0.45
+          ],
+          "R": [
+            "side",
+            0.9
+          ]
+        },
+        "tail": 0.3
+      }
+    },
+    {
+      "id": "chest",
+      "label": {
+        "en": "Chest",
+        "zh": "胸口"
+      },
+      "group": "torso",
+      "bones": [
+        "rootx",
+        "spine_*",
+        "shoulder*",
+        "ass_*"
+      ],
+      "where": [
+        [
+          [
+            -1,
+            1.27,
+            -0.06
+          ],
+          [
+            1,
+            1.6,
+            1
+          ]
+        ]
+      ],
+      "sensitivity": 0.9,
+      "tickle": 0.85,
+      "reaction": {
+        "curl": 0.34,
+        "bend": 0.08,
+        "shrug": 0.5,
+        "head": [
+          0.16,
+          0,
+          0
+        ],
+        "arms": {
+          "L": [
+            "chest",
+            0.9
+          ],
+          "R": [
+            "chest",
+            0.9
+          ]
+        },
+        "fingers": 0.4
+      }
+    },
+    {
+      "id": "belly",
+      "label": {
+        "en": "Belly",
+        "zh": "肚子"
+      },
+      "group": "torso",
+      "bones": [
+        "rootx",
+        "spine_*",
+        "shoulder*",
+        "ass_*"
+      ],
+      "where": [
+        [
+          [
+            -1,
+            1.05,
+            -0.06
+          ],
+          [
+            1,
+            1.27,
+            1
+          ]
+        ]
+      ],
+      "sensitivity": 1,
+      "tickle": 1,
+      "reaction": {
+        "curl": 0.55,
+        "bend": 0.1,
+        "crouch": 0.25,
+        "head": [
+          0.2,
+          0,
+          0
+        ],
+        "arms": {
+          "L": [
+            "belly",
+            0.95
+          ],
+          "R": [
+            "belly",
+            0.95
+          ]
+        },
+        "tail": 0.25
+      }
+    },
+    {
+      "id": "hips",
+      "label": {
+        "en": "Hips",
+        "zh": "髋部"
+      },
+      "group": "torso",
+      "bones": [
+        "rootx",
+        "spine_*",
+        "shoulder*",
+        "ass_*"
+      ],
+      "sensitivity": 0.85,
+      "tickle": 0.8,
+      "reaction": {
+        "crouch": 0.16,
+        "turn": 0.2,
+        "arms": {
+          "L": [
+            "hips",
+            0.9
+          ],
+          "R": [
+            "hips",
+            0.9
+          ]
+        },
+        "tail": 0.45
+      }
+    }
+  ]
+}

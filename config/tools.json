@@ -1,0 +1,26 @@
+{
+  "default": "hand",
+  "tools": [
+    {
+      "id": "hand",
+      "name": { "en": "Hand", "zh": "手指" },
+      "blurb": { "en": "Wiggling fingers, strongest", "zh": "扭动的手指，力度最强" },
+      "type": "hand",
+      "strength": 1.0
+    },
+    {
+      "id": "feather",
+      "name": { "en": "Feather", "zh": "羽毛" },
+      "blurb": { "en": "Light and quick, more teasing", "zh": "轻柔快速，更像挑逗" },
+      "type": "feather",
+      "strength": 0.75
+    },
+    {
+      "id": "brush",
+      "name": { "en": "Brush", "zh": "软刷" },
+      "blurb": { "en": "Steady scrubbing", "zh": "稳定的刷动" },
+      "type": "brush",
+      "strength": 0.9
+    }
+  ]
+}

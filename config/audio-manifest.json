@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "basePath": "audio/",
+  "sampleRate": 44100,
+  "categories": {
+    "laugh": {
+      "gain": 1.0,
+      "pitch": [
+        0.95,
+        1.06
+      ],
+      "files": [
+        {
+          "file": "laugh-01.mp3",
+          "duration": 2.175,
+          "source": "a_cn1"
+        },
+        {
+          "file": "laugh-02.mp3",
+          "duration": 1.715,
+          "source": "a_cn2"
+        },
+        {
+          "file": "laugh-03.mp3",
+          "duration": 1.3,
+          "source": "a_cn2"
+        },
+        {
+          "file": "laugh-04.mp3",
+          "duration": 2.255,
+          "source": "a_cn3"
+        },
+        {
+          "file": "laugh-05.mp3",
+          "duration": 2.515,
+          "source": "a_cn3"
+        },
+        {
+          "file": "laugh-06.mp3",
+          "duration": 2.155,
+          "source": "a_cn3"
+        },
+        {
+          "file": "laugh-07.mp3",
+          "duration": 2.352,
+          "source": "a_cn3"
+        },
+        {
+          "file": "laugh-08.mp3",
+          "duration": 2.595,
+          "source": "a_cn6"
+        },
+        {
+          "file": "laugh-09.mp3",
+          "duration": 2.955,
+          "source": "a_cn7"
+        },
+        {
+          "file": "laugh-10.mp3",
+          "duration": 2.415,
+          "source": "c_laugh07"
+        },
+        {
+          "file": "laugh-11.mp3",
+          "duration": 1.756,
+          "source": "c_laugh08"
+        }
+      ]
+    },
+    "giggle": {
+      "gain": 0.9,
+      "pitch": [
+        0.97,
+        1.08
+      ],
+      "files": [
+        {
+          "file": "giggle-01.mp3",
+          "duration": 2.515,
+          "source": "c_laugh06"
+        },
+        {
+          "file": "giggle-02.mp3",
+          "duration": 0.254,
+          "source": "c_laugh06"
+        },
+        {
+          "file": "giggle-03.mp3",
+          "duration": 2.295,
+          "source": "c_laugh09"
+        }
+      ]
+    },
+    "chuckle": {
+      "gain": 0.8,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "files": [
+        {
+          "file": "chuckle-01.mp3",
+          "duration": 2.035,
+          "source": "chuckle_01"
+        },
+        {
+          "file": "chuckle-02.mp3",
+          "duration": 1.435,
+          "source": "chuckle_02"
+        },
+        {
+          "file": "chuckle-03.mp3",
+          "duration": 0.595,
+          "source": "t_chuckle"
+        }
+      ]
+    },
+    "squeal": {
+      "gain": 0.8,
+      "pitch": [
+        0.98,
+        1.08
+      ],
+      "files": [
+        {
+          "file": "squeal-01.mp3",
+          "duration": 0.535,
+          "source": "squeal_01"
+        },
+        {
+          "file": "squeal-02.mp3",
+          "duration": 1.355,
+          "source": "squeal_02"
+        },
+        {
+          "file": "squeal-03.mp3",
+          "duration": 0.635,
+          "source": "squeal_03"
+        },
+        {
+          "file": "squeal-04.mp3",
+          "duration": 0.595,
+          "source": "squeal_04"
+        },
+        {
+          "file": "squeal-05.mp3",
+          "duration": 0.915,
+          "source": "squeal_05"
+        },
+        {
+          "file": "squeal-06.mp3",
+          "duration": 0.715,
+          "source": "squeal_06"
+        },
+        {
+          "file": "squeal-07.mp3",
+          "duration": 1.975,
+          "source": "squeal_06"
+        }
+      ]
+    },
+    "protest": {
+      "gain": 0.95,
+      "pitch": [
+        1.0,
+        1.05
+      ],
+      "files": [
+        {
+          "file": "protest-01.mp3",
+          "duration": 2.375,
+          "source": "b_en2"
+        },
+        {
+          "file": "protest-02.mp3",
+          "duration": 2.099,
+          "source": "b_en2"
+        },
+        {
+          "file": "protest-03.mp3",
+          "duration": 0.915,
+          "source": "b_en5"
+        },
+        {
+          "file": "protest-04.mp3",
+          "duration": 1.575,
+          "source": "b_en5"
+        },
+        {
+          "file": "protest-05.mp3",
+          "duration": 2.315,
+          "source": "b_en8"
+        },
+        {
+          "file": "protest-06.mp3",
+          "duration": 2.175,
+          "source": "b_en8"
+        },
+        {
+          "file": "protest-07.mp3",
+          "duration": 2.015,
+          "source": "t_protest"
+        },
+        {
+          "file": "protest-08.mp3",
+          "duration": 2.375,
+          "source": "t_protest"
+        }
+      ]
+    },
+    "pant": {
+      "gain": 0.7,
+      "pitch": [
+        0.97,
+        1.03
+      ],
+      "files": [
+        {
+          "file": "pant-01.mp3",
+          "duration": 2.495,
+          "source": "pant_01"
+        },
+        {
+          "file": "pant-02.mp3",
+          "duration": 2.455,
+          "source": "pant_02"
+        },
+        {
+          "file": "pant-03.mp3",
+          "duration": 0.515,
+          "source": "pant_02"
+        }
+      ]
+    },
+    "sigh": {
+      "gain": 0.7,
+      "pitch": [
+        0.97,
+        1.03
+      ],
+      "files": [
+        {
+          "file": "sigh-01.mp3",
+          "duration": 1.095,
+          "source": "sigh_01"
+        },
+        {
+          "file": "sigh-02.mp3",
+          "duration": 1.595,
+          "source": "sigh_02"
+        },
+        {
+          "file": "sigh-03.mp3",
+          "duration": 0.655,
+          "source": "t_sighs"
+        }
+      ]
+    }
+  }
+}

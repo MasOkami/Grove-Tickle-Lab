@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "character": "grove",
+  "defaultMode": "wall",
+  "defaultTool": "feather",
+  "zones": ["footL", "footR", "armpitL", "armpitR", "sideL", "sideR", "chest", "belly"],
+  "set": {
+    "wallZ": -0.2,
+    "frontZ": 0.28,
+    "inner": { "halfWidth": 0.89, "bottom": 0.85, "top": 1.84 },
+    "frame": { "bar": 0.085 },
+    "apron": { "frontZ": 0.25, "thickness": 0.05, "wellBottom": 0.6 },
+    "waist": { "y": 1.0, "band": 0.035, "clearance": 0.014, "tube": 0.032, "xMax": 0.34, "zMin": -0.2 },
+    "arm": {
+      "dir": [0.45, -0.2, -0.87],
+      "band": 0.02,
+      "lip": { "clearance": 0.027, "tube": 0.034, "flat": 0.8 }
+    },
+    "foot": {
+      "socket": { "L": [0.7, 1.25, -0.12], "R": [-0.7, 1.25, -0.12] },
+      "rotate": [-90, 0, 0],
+      "cuff": { "clearance": 0.01, "thickness": 0.03, "lip": 0.055, "embed": 0.03, "from": 0.02, "to": 0.12 },
+      "view": { "weightMin": 0.5, "stubYMax": 0.36, "xMin": 0.15, "xMax": 0.5, "zMin": -0.25, "zMax": 0.25, "clipBehind": 0.13 }
+    },
+    "clip": { "waistBelow": 0.03, "wallBehind": 0.06 },
+    "pictureLight": { "y": 1.822, "z": 0.2, "length": 1.2 },
+    "nameplate": { "text": "GROVE", "y": 0.8075, "z": 0.283, "width": 0.24, "height": 0.046 },
+    "rack": { "railY": 0.962, "spacing": 0.3, "scale": { "hand": 0.24, "feather": 0.125, "brush": 0.24 } }
+  },
+  "light": {
+    "key": { "position": [1.1, 3.3, 3.8], "target": [0, 1.3, -0.1], "shadow": { "left": -1.9, "right": 1.9, "top": 1.5, "bottom": -1.5 } },
+    "picture": { "position": [0, 1.82, 0.2], "target": [0, 1.15, -0.15], "intensity": 7, "angle": 1.05, "penumbra": 0.95 }
+  },
+  "camera": {
+    "target": [0, 1.34, 0],
+    "distance": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 7.5,
+    "limits": { "min": [-0.3, 1.2, -0.2], "max": [0.3, 1.5, 0.2] },
+    "azimuth": [-0.5, 0.5],
+    "polar": [1.24, 1.63],
+    "pan": false,
+    "defaultPreset": "overview",
+    "fit": { "height": 0.777, "fraction": 0.6, "planeZ": 0.12, "top": 0.477, "topZ": 0.05, "bottom": 0.38, "bottomZ": 0.19, "width": 1.95, "widthZ": 0.28 },
+    "presets": {
+      "overview": { "theta": 0, "phi": 1.5708, "target": [0, 1.34, 0] },
+      "torso": { "theta": 0, "phi": 1.5708, "target": [0, 1.36, 0.1], "fitHeight": 0.84, "fitWidth": 1.3, "planeZ": 0.1 },
+      "feet": { "theta": 0.16, "phi": 1.52, "target": [0, 1.3, 0.05], "fitHeight": 0.7, "fitWidth": 2.0, "planeZ": 0.08 }
+    }
+  },
+  "input": { "tapMove": { "mouse": 5, "touch": 9 }, "tapMs": 700, "touchSlop": 0.012 },
+  "tools": {
+    "feather": { "scale": 0.62, "pivot": null, "standOff": 0.002, "lag": 9, "flex": 0.24, "flexGain": 0.5, "stroke": { "kind": "sweep", "size": [0.058, 0.034], "rate": [0.5, 1.35] } },
+    "brush": { "scale": 0.62, "pivot": null, "standOff": 0.002, "lag": 18, "flex": 0.1, "flexGain": 0.3, "stroke": { "kind": "scrub", "size": [0.034, 0.01], "rate": [0.9, 2.4] } },
+    "hand": { "scale": 0.6, "pivot": null, "standOff": 0.004, "lag": 16, "flex": 0.06, "flexGain": 0.2, "stroke": { "kind": "wiggle", "size": [0.024, 0.024], "rate": [0.7, 1.9] } }
+  },
+  "stroke": { "radius": 0.2, "reach": 0.075, "directions": 16, "edge": 0.9, "refresh": 1.2, "perFrame": 48 },
+  "reaction": {
+    "gain": 1,
+    "zones": {
+      "footL": { "toes": 1, "ankle": 1, "shrug": 0.14, "head": [0.04, 0.2, -0.05] },
+      "footR": { "toes": 1, "ankle": 1, "shrug": 0.14, "head": [0.04, -0.2, 0.05] },
+      "armpitL": { "lift": 1, "lean": -0.5, "turn": -0.3, "curl": 0.12, "head": [0.05, -0.2, 0.14] },
+      "armpitR": { "lift": 1, "lean": 0.5, "turn": 0.3, "curl": 0.12, "head": [0.05, 0.2, -0.14] },
+      "sideL": { "lift": 0.55, "lean": -0.55, "turn": -0.26, "curl": 0.2, "head": [0.06, -0.16, 0.1] },
+      "sideR": { "lift": 0.55, "lean": 0.55, "turn": 0.26, "curl": 0.2, "head": [0.06, 0.16, -0.1] },
+      "chest": { "shrug": 0.6, "arch": 0.4, "lift": 0.3, "head": [-0.14, 0, 0] },
+      "belly": { "curl": 0.95, "head": [0.32, 0, 0], "shrug": 0.2 }
+    },
+    "limits": { "lean": 0.16, "turn": 0.14, "curl": 0.4, "arch": 0.14, "headPitch": 0.5, "headYaw": 0.7, "headRoll": 0.4, "lift": 1, "toes": 1, "ankle": 0.22 },
+    "breathHold": { "min": 0.22, "max": 0.46, "chance": 0.3 }
+  }
+}

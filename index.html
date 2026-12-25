@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#231b18" />
+    <meta name="description" content="Interactive 3D tickle simulator built with Three.js: procedural animation, zone-based tickling, a 3D tool that follows the pointer, facial expressions and sound." />
+    <title>Tickle Simulator</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23231b18'/%3E%3Cpath d='M9 22c4-2 6-8 10-12 1 4-1 9-4 12' fill='none' stroke='%23f8cf8a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-CiQgAaHj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Co3x2TRq.css">
+  </head>
+  <body>
+    <div id="app" class="app">
+      <canvas id="stage" tabindex="0" aria-label="3D viewport"></canvas>
+
+      <header class="masthead" data-ui>
+        <p class="eyebrow" data-i18n="eyebrow">Interactive rig</p>
+        <h1 data-i18n="title">Tickle Simulator</h1>
+        <p class="status" id="status" data-state="loading"><i class="dot"></i><span id="status-text">…</span></p>
+      </header>
+
+      <nav class="topnav" data-ui aria-label="Main">
+        <div class="modes" role="group" data-i18n-title="mode">
+          <button id="mode-wall" class="btn toggle" type="button" aria-pressed="false">
+            <span class="long" data-i18n="modeWall">Wall Display</span><span class="short" data-i18n="modeWallShort">Wall</span>
+          </button>
+          <button id="mode-free" class="btn toggle" type="button" aria-pressed="true">
+            <span class="long" data-i18n="modeFree">Free Mode</span><span class="short" data-i18n="modeFreeShort">Free</span>
+          </button>
+        </div>
+        <button id="btn-lang" class="btn ghost" type="button" data-i18n="lang">中文</button>
+        <button id="btn-reset-view" class="btn ghost" type="button" data-i18n="resetView">Reset view</button>
+        <button id="btn-hide" class="btn ghost" type="button" data-i18n="hideUi">Hide UI</button>
+      </nav>
+
+      <div class="dock" id="dock" data-ui>
+        <aside class="panel" id="panel-left">
+          <section class="card">
+            <h2 class="label" data-i18n="character">Character</h2>
+            <div id="character-list" class="characters"></div>
+            <label class="btn ghost file">
+              <input id="custom-glb" type="file" accept=".glb,.gltf" hidden />
+              <span data-i18n="loadGlb">Load GLB…</span>
+            </label>
+          </section>
+          <section class="card" id="tool-card">
+            <h2 class="label" id="tool-card-label" data-i18n="tool">Tool</h2>
+            <div id="tool-list" class="segmented" role="group"></div>
+            <div class="slider">
+              <label for="intensity" data-i18n="intensity">Intensity</label>
+              <input id="intensity" type="range" min="0" max="100" value="70" />
+              <output id="intensity-out">70</output>
+            </div>
+            <div class="slider">
+              <label for="speed" data-i18n="speed">Speed</label>
+              <input id="speed" type="range" min="0" max="100" value="50" />
+              <output id="speed-out">50</output>
+            </div>
+            <div class="slider follow">
+              <label for="follow" data-i18n="follow">Tool follow</label>
+              <input id="follow" type="range" min="0" max="100" value="60" />
+              <output id="follow-out">60</output>
+            </div>
+          </section>
+        </aside>
+
+        <aside class="panel" id="panel-right">
+          <section class="card">
+            <h2 class="label" data-i18n="camera">Camera</h2>
+            <div id="camera-presets" class="chips"></div>
+            <div class="row">
+              <button id="btn-zoom-in" class="btn icon" type="button" data-i18n-title="zoomIn">+</button>
+              <button id="btn-zoom-out" class="btn icon" type="button" data-i18n-title="zoomOut">−</button>
+              <button id="btn-orbit" class="btn toggle" type="button" aria-pressed="false" data-i18n="orbit">Auto orbit</button>
+            </div>
+            <button id="btn-reset-view-compact" class="btn ghost compact-only" type="button" data-i18n="resetView">Reset view</button>
+          </section>
+          <section class="card">
+            <h2 class="label" data-i18n="sound">Sound</h2>
+            <div class="slider">
+              <label for="volume" data-i18n="volume">Volume</label>
+              <input id="volume" type="range" min="0" max="100" value="80" />
+              <output id="volume-out">80</output>
+            </div>
+            <button id="btn-mute" class="btn toggle" type="button" aria-pressed="false" data-i18n="mute">Mute</button>
+          </section>
+          <section class="card">
+            <h2 class="label" data-i18n="system">System</h2>
+            <div class="row wrap">
+              <button id="btn-reset" class="btn" type="button" data-i18n="reset">Reset</button>
+              <button id="btn-stats" class="btn toggle" type="button" aria-pressed="false" data-i18n="stats">Stats</button>
+              <button id="btn-zones" class="btn toggle" type="button" aria-pressed="false" data-i18n="zones">Zones</button>
+            </div>
+            <pre id="stats" class="stats" hidden></pre>
+          </section>
+        </aside>
+      </div>
+
+      <div class="actions" data-ui>
+        <div id="actions-tools" class="actions-tools"></div>
+        <button id="btn-start" class="btn primary" type="button" data-i18n="start">Start</button>
+        <button id="btn-stop" class="btn" type="button" data-i18n="stopAll">Stop all</button>
+        <button id="btn-putdown" class="btn" type="button" data-i18n="putDown">Put down</button>
+        <button id="btn-sheet" class="btn sheet-toggle" type="button" aria-expanded="false" aria-controls="dock" data-i18n="controls">Controls</button>
+      </div>
+
+      <div class="readout" data-ui>
+        <span class="label" data-i18n="zone">Zone</span>
+        <span id="zone-name">—</span>
+        <span class="meter" aria-hidden="true"><i id="laugh-meter"></i></span>
+      </div>
+      <p class="hint" id="hint" data-ui></p>
+      <div id="placed" class="placed" data-ui role="group" data-i18n-title="placed"></div>
+
+      <div class="restore">
+        <button id="btn-stop-mini" class="btn pill stop" type="button" hidden data-i18n="stopAll">Stop all</button>
+        <button id="btn-show" class="btn pill" type="button" hidden data-i18n="showUi">Show UI</button>
+      </div>
+
+      <div id="loading" class="loading" role="dialog" aria-modal="true">
+        <div class="loading-box">
+          <p class="eyebrow" data-i18n="eyebrow">Interactive rig</p>
+          <h2 data-i18n="title">Tickle Simulator</h2>
+          <div class="bar" id="loading-bar-wrap"><i id="loading-bar"></i></div>
+          <p id="loading-text" class="loading-text">…</p>
+          <button id="loading-start" class="btn primary big" type="button" hidden data-i18n="start">Start</button>
+          <button id="loading-retry" class="btn big" type="button" hidden data-i18n="retry">Retry</button>
+        </div>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <noscript><p class="noscript">This simulator needs JavaScript and WebGL.</p></noscript>
+    </div>
+  </body>
+</html>

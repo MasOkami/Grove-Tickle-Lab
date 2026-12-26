@@ -7,7 +7,61 @@
     <meta name="description" content="Interactive 3D tickle simulator built with Three.js: procedural animation, zone-based tickling, a 3D tool that follows the pointer, facial expressions and sound." />
     <title>Tickle Simulator</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23231b18'/%3E%3Cpath d='M9 22c4-2 6-8 10-12 1 4-1 9-4 12' fill='none' stroke='%23f8cf8a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-CiQgAaHj.js"></script>
+    <script type="module">
+      import './assets/index-CiQgAaHj.js';
+
+      // Keep this adapter separate from the generated Three.js bundle.
+      const app = window.__app.app;
+      const audio = app.audio;
+      const play = audio.play.bind(audio);
+      let nextVoice = 0;
+      audio.play = function(category, options = {}) {
+        // A fading source still owns the voice until its ended event.
+        if (!this.ctx || this.voices.size || this.ctx.currentTime < nextVoice) return null;
+        if (category === 'pant' && ['laugh','giggle'].some(key => {
+          const stream = this.streams.get(key);
+          return stream && stream.level > stream.threshold;
+        })) return null;
+        const sample = ({giggle:'chuckle', squeal:'laugh'})[category] || category;
+        const rate = (sample === 'pant' ? 0.92 : 0.84) + Math.random() * 0.035;
+        const voice = play(sample, {...options, rate, pan:0,
+          gain:(options.gain ?? 1) * 0.85, fadeIn:options.fadeIn ?? 0.025});
+        if (voice) voice.src.addEventListener('ended', () => {
+          nextVoice = this.ctx.currentTime + 0.07;
+        }, {once:true});
+        return voice;
+      };
+
+      const clearance = {hand:0.014, brush:0.009, feather:0.005};
+      const step = app.step;
+      app.step = function(...args) {
+        if (this.tool && this.wallCfg) {
+          for (const [id, gap] of Object.entries(clearance)) {
+            this.wallCfg.tools[id].standOff = gap;
+          }
+          const tool = this.tool;
+          const update = tool.update;
+          const delta = tool.pos.clone();
+          tool.update = function(dt, input) {
+            update.call(this, dt, input);
+            const hit = input.hit;
+            if (!this.visible || !hit.hit || hit.blocked) return;
+            // Constrain the smoothed tip to the outside of the contact plane.
+            const {group, tip} = this.current;
+            this.tipWorld.copy(tip).multiplyScalar(group.scale.x)
+              .applyQuaternion(group.quaternion).add(group.position);
+            const depth = delta.subVectors(this.tipWorld, hit.point).dot(hit.normal);
+            const push = (clearance[this.id] ?? 0.005) - depth;
+            if (push > 0) {
+              for (const v of [this.pos, group.position, this.tipWorld])
+                v.addScaledVector(hit.normal, push);
+            }
+          };
+          this.step = step;
+        }
+        return step.apply(this, args);
+      };
+    </script>
     <link rel="stylesheet" crossorigin href="./assets/index-Co3x2TRq.css">
   </head>
   <body>
